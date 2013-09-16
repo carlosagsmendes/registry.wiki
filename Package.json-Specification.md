@@ -1,6 +1,6 @@
 When downloading a package, jspm uses the package.json configuration to apply static operations on the package files.
 
-These configurations extend existing the NPM package.json spec.
+These configurations extend the existing NPM package.json spec.
 
 The only new package.json properties defined exclusively for jspm are:
 * **jspmDependencies**: (eg `"jquery": "jquery@2.0"`). This performs two functions:
