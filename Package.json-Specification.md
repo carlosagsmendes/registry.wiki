@@ -5,7 +5,7 @@ These configurations extend the existing NPM package.json spec.
 The only new package.json properties defined exclusively for jspm are:
 * **dependencyMap**: (eg `"jquery": "jquery@2.0"`). This performs two functions:
   1. All requires referencing `jquery` are statically updated in the code to reference `lib:jquery@2.0`. This applies to all module formats (ES6, AMD, CJS).
-  2. jspm will download the `jquery@2.0` dependency from the registry.
+  2. When installing, jspm will then also install the `jquery@2.0` dependency from the registry.
 * **dependencyShim**: Impose dependencies on existing files. Useful for shimming global scripts. Eg:
   `"js/bootstrap": ["jquery"]`.
 
