@@ -1,16 +1,18 @@
 When downloading a package, jspm uses the package.json configuration to apply static operations on the package files.
 
-These configurations utilize existing package.json configurations where possible (eg `main`, `directories`), and define new configuration options where absolutely necessary.
+These configurations extend existing the NPM package.json spec.
 
-The new package.json properties defined by jspm are:
-* **browserMain**: Allow a separate main entry point for browser environments.
-* **dependencyMap**: Provides a dependency mapping, most useful for version maps (eg `"jquery": "jquery@2.0"`).
-* **dependencyShim**: Allows the dependencies of an existing file to be specified. Useful in making global scripts dependent on jquery for example.
-* **buildConfig**: A custom object containing build configurations for the project.
+The only new package.json property defined exclusively for jspm is:
+* **jspmDependencies**: (eg `"jquery": "jquery@2.0"`). This performs two functions:
+  1. All requires referencing `jquery` are statically updated in the code to reference `lib:jquery@2.0`. This applies to all module formats (ES6, AMD, CJS).
+  2. jspm will download the `jquery@2.0` dependency from the registry.
+* **dependencyShim**: Impose dependencies on existing files. Useful for shimming global scripts. Eg:
+  `"js/bootstrap": ["jquery"]`.
 
-As well as these properties, jspm also uses the following existing package.json properties:
-* **main**: The default main entry point for the package, when **browserMain** is not present.
+jspm then uses the following existing package.json properties:
+* **main**: The default main entry point for the package.
 * **directories.lib**: When specified, it is assumed that the entire package is downloaded from this directory only.
 * **directories.build**: When specified, the entire package is downloaded from this directory only, and no other build operations are run.
+* **config.uglify**: Provides [UglifyJS](https://github.com/mishoo/UglifyJS2) minification compressor options applied to all js files in the package.
 
 For examples of these package.json properties in use, see the [package-overrides](https://github.com/jspm/registry/tree/master/package-overrides) folder in the jspm registry, where package.json overrides for common libraries are applied.
