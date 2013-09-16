@@ -2,7 +2,7 @@ When downloading a package, jspm uses the package.json configuration to apply st
 
 These configurations extend existing the NPM package.json spec.
 
-The only new package.json property defined exclusively for jspm is:
+The only new package.json properties defined exclusively for jspm are:
 * **jspmDependencies**: (eg `"jquery": "jquery@2.0"`). This performs two functions:
   1. All requires referencing `jquery` are statically updated in the code to reference `lib:jquery@2.0`. This applies to all module formats (ES6, AMD, CJS).
   2. jspm will download the `jquery@2.0` dependency from the registry.
