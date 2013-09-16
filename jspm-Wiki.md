@@ -1,1 +1,0 @@
-* [jspm package.json specification](https://github.com/jspm/registry/wiki/Package.json-Specification)
