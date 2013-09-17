@@ -13,6 +13,7 @@ jspm then uses the following existing package.json properties:
 * **main**: The default main entry point for the package.
 * **directories.lib**: When specified, it is assumed that the entire package is downloaded from this directory only.
 * **directories.build**: When specified, the entire package is downloaded from this directory only, and no other build operations are run.
-* **config.uglify**: Provides [UglifyJS](https://github.com/mishoo/UglifyJS2) minification compressor options applied to all js files in the package.
+* **config.uglify**: Provides [UglifyJS](https://github.com/mishoo/UglifyJS2) minification compressor options applied to all js files in the package. If not present, default uglification used. Set to false to disable uglification.
+* **config.traceDependencies**: Set to true to enable tracing all module code for external dependencies not specified in dependencyMap.
 
 For examples of these package.json properties in use, see the [package-overrides](https://github.com/jspm/registry/tree/master/package-overrides) folder in the jspm registry, where package.json overrides for common libraries are applied.
