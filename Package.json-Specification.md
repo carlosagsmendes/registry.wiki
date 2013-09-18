@@ -13,7 +13,7 @@ jspm then uses the following existing package.json properties:
 * **main**: The default main entry point for the package.
 * **directories.lib**: When specified, it is assumed that the entire package is downloaded from this directory only.
 * **directories.build**: When specified, the entire package is downloaded from this directory only, and no other build operations are run.
-* **config.uglify**: Provides [UglifyJS](https://github.com/mishoo/UglifyJS2) minification compressor options applied to all js files in the package. If not present, default uglification used. Set to false to disable uglification. Uglification provides source maps by default.
+* **config.uglify**: Provides [UglifyJS](https://github.com/mishoo/UglifyJS2) minification compressor options applied to all js files in the package. If not present, default uglification options are used. Set to false to disable uglification. Uglification provides source maps by default.
 * **config.traceur**: Set to `true` or provide a a compilation options object to enable ES6 module syntax to be converted into ES5 with [Traceur](https://github.com/google/traceur-compiler). Includes source map support.
 * **config.transpile**: Set to `AMD` or `CJS` to auto-compile ES6 module syntax. Source maps are not currently supported.
 
