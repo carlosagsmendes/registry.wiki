@@ -6,7 +6,7 @@ When working on a local project, jspm uses the package.json to track the project
 
 These package.json configurations extend the existing package.json spec, shared with NPM.
 
-The only new package.json properties defined exclusively for jspm are `dependencyMap`, `dependencyShim`, `buildConfig` and `ignore`.
+The only new package.json properties defined exclusively by jspm are `dependencyMap`, `dependencyShim`, `buildConfig`, `configFile` and `ignore`.
 
 ### jspm package.json properties
 
