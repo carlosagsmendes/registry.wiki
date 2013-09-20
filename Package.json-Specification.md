@@ -30,4 +30,6 @@ The only new package.json properties defined exclusively for jspm are `dependenc
 * **buildConfig.traceur**: Set to `true` or provide a compilation options object to enable ES6 module syntax to be converted into ES5 with [Traceur](https://github.com/google/traceur-compiler). Includes source map support.
 * **buildConfig.transpile**: Set to `true` to transpile ES6 module syntax. Source maps are not currently supported.
 
+When build options are specified, the build may fail, in which case the package is reverted to its original form. A build error log is provided at `jspm-build.log` in this case.
+
 For examples of these package.json properties in use, see the [package-overrides](https://github.com/jspm/registry/tree/master/package-overrides) folder in the jspm registry, where package.json overrides for common libraries are applied.
