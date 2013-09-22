@@ -11,8 +11,8 @@ The only new package.json properties defined exclusively by jspm are `dependency
 ### jspm package.json properties
 
 * **main**: The default main entry point for the package.
-* **dependencyMap**: (eg `"jquery": "lib:jquery@2.0"`). This performs two functions:
-  1. All local requires in the current external package or project are automatically updated to the new reference, eg `require('jquery') -> require('lib:jquery@2.0')`. This applies to all module formats (ES6, AMD, CJS).
+* **dependencyMap**: (eg `"jquery": "jquery@2.0.1"`). This performs two functions:
+  1. All local requires in the current external package or project are automatically updated to the new reference, eg `require('jquery') -> require('jquery@2.0.1')`. This applies to all module formats (ES6, AMD, CJS).
   2. When installing, jspm will then also install the dependency from the registry.
 * **dependencyShim**: Impose dependencies on existing files. Useful for shimming global scripts. Eg:
   `"js/bootstrap": ["jquery"]`.
