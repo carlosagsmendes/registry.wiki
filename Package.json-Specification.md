@@ -2,7 +2,7 @@ jspm uses the package.json file located in external packages as well as when wor
 
 When downloading a package, jspm uses the package.json configuration to apply static operations on the package files.
 
-When working on a local project, jspm uses the package.json to track the project configuration and build.
+When working on a local project, jspm uses the package.json to track the project configuration and deployment settings.
 
 These package.json configurations extend the existing package.json spec, shared with NPM.
 
