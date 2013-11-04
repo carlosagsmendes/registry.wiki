@@ -19,7 +19,7 @@ The only new package.json properties defined exclusively by jspm are `dependency
 * **ignore**: A list of files and directories to ignore in the package.
 * **files**: An array of files and directories to include in the package. Files in the `ignore` list are still ignored.
 * **directories.lib**: When specified, it is assumed that the entire package is downloaded from this directory only.
-* **directories.build**: When specified, the entire package is downloaded from this directory only, and no other build operations are run. Set to `.` to indicate that the package is already built when buildConfig is present.
+* **directories.build**: When specified, the entire package is downloaded from this directory only, and no other build operations are run.
 * **directories.jspm_packages**: When in a local project, provides the path where external packages are to be downloaded. When in an external package, this directory is automatically ignored.
 * **configFile**: When in a local project, provides the path to the primary configuration file for the jspm loader.
 * **buildConfig**: A configuration object specifying standard simple build operations to perform on the package if it is unbuilt. Properties defined below.
