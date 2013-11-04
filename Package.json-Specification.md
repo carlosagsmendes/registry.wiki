@@ -19,7 +19,7 @@ The only new package.json properties defined exclusively by jspm are `dependency
 * **ignore**: A list of files and directories to ignore in the package.
 * **files**: An array of files and directories to include in the package. Files in the `ignore` list are still ignored.
 * **directories.lib**: When specified, it is assumed that the entire package is downloaded from this directory only.
-* **directories.deploy**: When specified, the entire package is downloaded from this directory only, and no other build operations are run. To disable any deploy configuration being applied, set `directories.deploy` to `.`.
+* **directories.deploy**: When specified, the entire package is downloaded from this directory only, and no other deploy operations are run. To disable any deploy configuration being applied, set `directories.deploy: "."`.
 * **directories.jspm_packages**: When in a local project, provides the path where external packages are to be downloaded. When in an external package, this directory is automatically ignored.
 * **configFile**: When in a local project, provides the path to the primary configuration file for the jspm loader.
 * **deployConfig**: A configuration object specifying standard simple build operations to perform on the package if it is unbuilt. Properties defined below.
@@ -30,6 +30,6 @@ The only new package.json properties defined exclusively by jspm are `dependency
 * **deployConfig.traceur**: Set to `true` or provide a compilation options object to enable ES6 module syntax to be converted into ES5 with [Traceur](https://github.com/google/traceur-compiler). Includes source map support.
 * **deployConfig.transpile**: Set to `true` to transpile ES6 module syntax. Source maps are not currently supported.
 
-When deploy options are specified, the deployment build may fail, in which case the package is reverted to its original form. An error log is provided at `jspm-build.log` in this case.
+When deploy options are specified, the deployment process may fail, in which case the package is reverted to its original form. An error log is provided at `jspm-build.log` in this case.
 
 For examples of these package.json properties in use, see the [package-overrides](https://github.com/jspm/registry/tree/master/package-overrides) folder in the jspm registry, where package.json overrides for common libraries are applied.
