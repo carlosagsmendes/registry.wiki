@@ -14,7 +14,7 @@ The only new package.json properties defined exclusively by jspm are `dependency
 * **dependencyMap**: (eg `"jquery": "jquery@2.0.1"`). This performs two functions:
   1. All local requires in the current external package or project are automatically updated to the new reference, eg `require('jquery') -> require('jquery@2.0.1')`. This applies to all module formats (ES6, AMD, CJS).
   2. When installing, jspm will then also install the dependency from the registry.
-* **dependencyShim**: Impose dependencies on existing files. Useful for shimming global scripts. Eg:
+* **shim**: Impose dependencies on existing files. Useful for shimming global scripts. Eg:
   `"js/bootstrap": ["jquery"]`.
 * **ignore**: A list of files and directories to ignore in the package.
 * **files**: An array of files and directories to include in the package. Files in the `ignore` list are still ignored.
