@@ -2,6 +2,8 @@ When requesting a module from a package, either downloaded with the CLI or throu
 
 These package.json configurations extend the existing package.json spec, shared with npm.
 
+This forms a central configuration where `map` and `shim` configurations can defined at the package level, instead of needing to be manually created each time.
+
 The properties used by jspm are:
 
 * **main**: The default main entry point for the package.
