@@ -4,6 +4,10 @@ These package.json configurations extend the existing package.json spec, shared 
 
 This forms a central configuration where `map`, `shim` and other configurations can be defined at the package level, instead of needing to be manually created each time. This is a key component of true package modularity.
 
+Some examples for common libraries:
+* [Bootstrap](https://github.com/jspm/registry/blob/master/package-overrides/github/twbs/bootstrap%403.0.2.json)
+* [Backbone Marionette](https://github.com/jspm/registry/blob/master/package-overrides/github/marionettejs/backbone.marionette%401.2.2.json)
+
 The properties used by jspm are:
 
 * **main**: The default main entry point for the package.
@@ -22,4 +26,4 @@ The properties used by jspm are:
 * **buildConfig.traceur**: Set to `true` or provide a compilation options object to enable ES6 module syntax to be converted into ES5 with [Traceur](https://github.com/google/traceur-compiler). Includes source map support.
 * **buildConfig.transpile**: Set to `true` to transpile ES6 module syntax. Source maps are not currently supported.
 
-Some examples of jspm package.json files for common libraries can be found in the [package overrides](https://github.com/jspm/registry/tree/master/package-overrides) section of the registry.
+Further examples of jspm package.json files for common libraries can be found in the [package overrides](https://github.com/jspm/registry/tree/master/package-overrides) section of the registry.
