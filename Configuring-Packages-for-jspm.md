@@ -26,4 +26,6 @@ The properties used by jspm are:
 * **buildConfig.traceur**: Set to `true` or provide a compilation options object to enable ES6 module syntax to be converted into ES5 with [Traceur](https://github.com/google/traceur-compiler). Includes source map support.
 * **buildConfig.transpile**: Set to `true` to transpile ES6 module syntax. Source maps are not currently supported.
 
+When build options are specified, the build process may fail, in which case the package is reverted to its original form. An error log is provided at jspm-build.log in this case. This applies both with on the CDN and when using the CLI.
+
 Further examples of jspm package.json files for common libraries can be found in the [package overrides](https://github.com/jspm/registry/tree/master/package-overrides) section of the registry.
