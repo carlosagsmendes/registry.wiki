@@ -2,7 +2,7 @@
 
 jspm endpoints, such as `github:` and `npm:`, provide easy CDN access to libraries.
 
-This removes any need for configuration or installation, making it very easy to get started with using external modules.
+This removes any need for configuration or installation, making it very easy to get started with using external modules in browsers.
 
 These endpoints also provide a counterpart download module for the [jspm CLI](https://github.com/jspm/jspm-cli), allowing them to work in a conventional package management style.
 
