@@ -177,7 +177,7 @@ This is an area that is still being developed, although for most modules SPDY pu
 
 #### Ensuring Configuration-Free Modularity
 
-Global scripts that have dependencies on other globals have their [shim configuration](https://github.com/jspm/jspm-loader) inlined into the module file itself.
+Global scripts that have dependencies on other globals have their [shim configuration](https://github.com/jspm/jspm-loader#shim-configuration) inlined into the module file itself.
 
 This way, all configuration for a module is pre-applied and it isn't necessary for the loader to have any further configuration to use a module. It should just work.
 
