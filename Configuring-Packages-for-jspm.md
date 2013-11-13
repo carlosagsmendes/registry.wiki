@@ -4,7 +4,11 @@ These package.json configurations extend the existing package.json spec, shared 
 
 This forms a central configuration where `map`, `shim` and other configurations can be defined at the package level, instead of needing to be manually created each time. This is a key component of true package modularity.
 
-Some examples for common libraries:
+To make existing libraries work with jspm, there is a package.json override service provided by the jspm registry, which is supported by both the Github and npm jspm endpoints.
+
+This allows setting package.json options in the jspm registry for these packages, even without access to the actual packages (although a pull request would still be preferable).
+
+Some examples of package.json overrides for common libraries:
 * [Bootstrap](https://github.com/jspm/registry/blob/master/package-overrides/github/twbs/bootstrap%403.0.2.json)
 * [Backbone Marionette](https://github.com/jspm/registry/blob/master/package-overrides/github/marionettejs/backbone.marionette%401.2.2.json)
 
