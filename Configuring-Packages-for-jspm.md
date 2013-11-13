@@ -4,7 +4,7 @@ These package.json configurations extend the existing package.json spec, shared 
 
 This forms a central configuration where `map`, `shim` and other configurations can be defined at the package level, instead of needing to be manually created each time. This is a key component of true package modularity.
 
-To make existing libraries work with jspm, there is a package.json override service provided by the jspm registry, which is supported by both the Github and npm jspm endpoints.
+To make existing libraries work with jspm, there is a [package.json override service](https://github.com/jspm/registry#2-packagejson-overrides-package_overrides) provided by the jspm registry, which is supported by both the Github and npm jspm endpoints.
 
 This allows setting package.json options in the jspm registry for these packages, even without access to the actual packages (although a pull request would still be preferable).
 
