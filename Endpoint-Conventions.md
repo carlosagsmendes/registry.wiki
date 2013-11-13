@@ -1,6 +1,12 @@
-jspm endpoints, such as `github:` and `npm:`, open up these services for easy CDN use. The way that these URL services work is explained here.
-
 ### Benefits
+
+jspm endpoints, such as `github:` and `npm:`, provide easy CDN access to libraries.
+
+This removes any need for configuration or installation, making it very easy to get started with using external modules.
+
+These endpoints also provide a counterpart download module for the [jspm CLI](https://github.com/jspm/jspm-cli), allowing them to work in a conventional package management style.
+
+Endpoints can be created by anyone, and will be accepted into the jspm defaults provided they meet the guidelines outlined here.
 
 ### Principles
 
@@ -149,4 +155,34 @@ The latest and minor version shortcuts have a shorter cache expiry. The default 
 
 ### 4. SPDY Push
 
+When a package file is requested, its immediate dependencies are also provided using SPDY push.
+
+This respects the browser cache, only sending resources that aren't already in the cache.
+
+The tracing of dependencies is designed to understand all module formats. Whether requesting an AMD, CommonJS or ES6 module, the tracer will determine their dependency files and automatically push them, as well as their respective dependencies.
+
+CSS and HTML files can also be traced and served, allowing endpoints to efficiently serve HTML imports and style resources.
+
 ### 5. Modular & Production Optimized Files
+
+#### Production Optimizations
+
+For the endpoint to be suitable in production, each file is minified with a source map to ensure optimized delivery.
+
+The use of SPDY push solves the _module bundling problem_ at the most general level, avoiding cache duplication.
+
+More efficient bundling solutions than this are _optimizations_. That is they must be made specific to the exact use case, and cannot be determined without performance measurement or understanding.
+
+Higher-level bundling optimizations should be made at the packaging stage, before the package is hosted on an endpoint.
+
+This is an area that is still being developed, although for most modules SPDY push guarantees a high level of efficiency.
+
+#### Ensuring Configuration-Free Modularity
+
+Global scripts that have dependencies on other globals have their [shim configuration](https://github.com/jspm/jspm-loader) inlined into the module file itself.
+
+This way, all configuration for a module is pre-applied and it isn't necessary for the loader to have any further configuration to use a module. It should just work.
+
+Static optimizations and changes are applied to the module files to allow for this. See the guide on [Configuration Packages for jspm](https://github.com/jspm/registry/wiki/Configuring-Packages-for-jspm) for more information.
+
+These pre-determined static operations allow most libraries to be converted to be jspm-ready, with relatively little package configuration.
