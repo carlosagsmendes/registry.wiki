@@ -91,7 +91,7 @@ We would like to simply write:
 This is where we use the _latest version shortcut module_, `jquery.js`, located in the same flat folder structure:
 
 <pre>
-  - <br>jquery.js</br>
+ *- jquery.js
   - jquery@1.9.1
     - jquery.js
   - jquery@1.9.2
@@ -122,8 +122,8 @@ By locking down dependencies to an exact _major_ and _minor_ version, but allowi
 The minor version shortcut can be added to our list of flat dependencies:
 
 <pre>
-  - <br>jquery@1.9.js</br>
-  - <br>jquery@2.0.js</br>
+ *- jquery@1.9.js
+ *- jquery@2.0.js
   - jquery.js
   - jquery@1.9.1
     - jquery.js
@@ -133,7 +133,7 @@ The minor version shortcut can be added to our list of flat dependencies:
     - jquery.js
 </pre>
 
-The contents of this shortcut are identical to the latest shortcut, and updated each time a new version is added.
+The contents of this shortcut are the same as with the latest shortcut, and updated each time a new version is added.
 
 **The recommended way of using imports is to always specify this minor version:**
 
