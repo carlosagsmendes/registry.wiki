@@ -14,9 +14,7 @@ The core of these conventions is the **single URL principle**, which is that eve
 
 The standard mapping rule of the [jspm loader](https://github.com/jspm/jspm-loader) is:
 
-```
-  endpoint:repo/path -> https://endpoint-url.com/repo/path.js
-```
+  `endpoint:repo/path -> https://endpoint-url.com/repo/path.js`
 
 ### Example
 
@@ -59,14 +57,14 @@ Unlike NPM, which uses a hierarchical folder structure to manage multiple versio
 
 Version suffices result in a flat version structure looking like:
 
-```
+<pre>
   - jquery@1.9.1
     - jquery.js
   - jquery@1.9.2
     - jquery.js
   - jquery@2.0.0
     - jquery.js
-```
+</pre>
 
 etc. for all packages on the endpoint.
 
@@ -92,7 +90,7 @@ We would like to simply write:
 
 This is where we use the _latest version shortcut module_, `jquery.js`, located in the same flat folder structure:
 
-```
+<pre>
   - <br>jquery.js</br>
   - jquery@1.9.1
     - jquery.js
@@ -100,7 +98,7 @@ This is where we use the _latest version shortcut module_, `jquery.js`, located 
     - jquery.js
   - jquery@2.0.0
     - jquery.js
-```
+</pre>
 
 The contents of this `jquery.js` are:
 ```javascript
@@ -123,7 +121,7 @@ By locking down dependencies to an exact _major_ and _minor_ version, but allowi
 
 The minor version shortcut can be added to our list of flat dependencies:
 
-```
+<pre>
   - <br>jquery@1.9.js</br>
   - <br>jquery@2.0.js</br>
   - jquery.js
@@ -133,7 +131,7 @@ The minor version shortcut can be added to our list of flat dependencies:
     - jquery.js
   - jquery@2.0.0
     - jquery.js
-```
+</pre>
 
 The contents of this shortcut are identical to the latest shortcut, and updated each time a new version is added.
 
