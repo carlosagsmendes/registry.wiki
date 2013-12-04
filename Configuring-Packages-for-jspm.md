@@ -1,4 +1,4 @@
-When requesting a module from a package, either downloaded with the CLI or through a CDN endpoint, jspm uses certain optional package.json configuration properties to be able to understand the package.
+When requesting a package, either downloaded with the CLI or through a CDN endpoint, jspm uses certain optional package.json configuration properties to be able to understand the package.
 
 These package.json configurations extend the existing package.json spec, shared with npm.
 
