@@ -35,6 +35,7 @@ These core configuration options are:
   "map": {}, // custom map config for the package
   "shim": {}, // custom shim config for global modules in the package
 }
+```
 
 [The jspm loader documentation](https://github.com/jspm/jspm-loader#package-configuration) describes the mechanics of these four package configurations in detail.
 
