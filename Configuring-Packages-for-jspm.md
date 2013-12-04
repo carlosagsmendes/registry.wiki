@@ -2,6 +2,12 @@ When requesting a package, either downloaded with the CLI or through a CDN endpo
 
 These package.json configurations extend the existing package.json spec, shared with npm.
 
+Most libraries on npm will typically work without custom configuration, while most libraries on GitHub will need configuration applied.
+
+This guide aims to describe how to configure packages for jspm. If you are stuck, or would like to request help with getting a package configured for jspm, simply post an issue to the registry repo here.
+
+### Package Configuration
+
 There are two classes of configuration:
 * Package Loader Configuration
 * Package Static Configuration
