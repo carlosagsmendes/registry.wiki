@@ -28,6 +28,18 @@ Some examples of package.json overrides for common libraries:
 
 Further examples of jspm package.json files for common libraries can be found in the [package overrides](https://github.com/jspm/registry/tree/master/package-overrides) section of the registry. Pull requests are encouraged.
 
+### Testing Package Overrides
+
+Package overrides may take some testing to get exactly the right configuration. The [jspm CLI](https://github.com/jspm/jspm-cli) provides an option to specify the package override for testing in this way.
+
+Simply add the `-o` option to an install to set the package override:
+
+```
+jspm install github:twbs/bootstrap -o "{ main: 'js/bootstrap', shim: { 'js/bootstrap': ['jquery'] } }"
+```
+
+Once tested the exact override can then be included in the [jspm Registry](https://github.com/jspm/registry) with a pull request.
+
 ### Loader Configuration Options
 
 Modularizing this configuration is a crucial concept in making packages easy to install and use.
