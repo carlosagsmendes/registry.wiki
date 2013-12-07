@@ -1,6 +1,6 @@
 ### Benefits
 
-jspm endpoints, such as `github:` and `npm:`, provide easy CDN access to libraries.
+jspm endpoints, such as `github:` and `npm:`, provide easy CDN access to packages.
 
 This removes any need for configuration or installation, making it very easy to get started with using external modules in browsers.
 
@@ -183,4 +183,4 @@ This way, all configuration for a module is pre-applied and it isn't necessary f
 
 Static optimizations and changes are applied to the module files to allow for this. See the guide on [Configuration Packages for jspm](https://github.com/jspm/registry/wiki/Configuring-Packages-for-jspm) for more information.
 
-These pre-determined static operations allow most libraries to be converted to be jspm-ready, with relatively little package configuration.
+These pre-determined static operations allow most packages to be converted to be jspm-ready, with relatively little package configuration.
