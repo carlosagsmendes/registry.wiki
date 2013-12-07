@@ -2,7 +2,7 @@ When requesting a package, either downloaded with the CLI or through a CDN endpo
 
 These package.json configurations extend the existing package.json spec, shared with npm.
 
-Most libraries on npm will typically work without custom configuration, while most libraries on GitHub will need configuration applied.
+Most packages on npm will typically work without custom configuration, while most packages on GitHub will need configuration applied.
 
 This guide aims to describe how to configure packages for jspm. If you are stuck, or would like to request help with getting a package configured for jspm, simply post an issue to the registry repo here.
 
@@ -18,15 +18,15 @@ _These properties can also be provided within a `"jspm"` package.json property, 
 
 ### Package Overrides
 
-To make existing libraries work with jspm, it isn't always possible to have access to the package.json file for modifications.
+To make existing packages work with jspm, it isn't always possible to have access to the package.json file for modifications.
 
 jspm provides a [package.json override service](https://github.com/jspm/registry#2-packagejson-overrides-package_overrides) for this, which is supported by both the GitHub and npm endpoints, although a pull request is still be preferable
 
-Some examples of package.json overrides for common libraries:
+Some examples of package.json overrides for common packages:
 * [Bootstrap](https://github.com/jspm/registry/blob/master/package-overrides/github/twbs/bootstrap%403.0.2.json)
 * [Backbone Marionette](https://github.com/jspm/registry/blob/master/package-overrides/github/marionettejs/backbone.marionette%401.2.2.json)
 
-Further examples of jspm package.json files for common libraries can be found in the [package overrides](https://github.com/jspm/registry/tree/master/package-overrides) section of the registry. Pull requests are encouraged.
+Further examples of jspm package.json files for common packages can be found in the [package overrides](https://github.com/jspm/registry/tree/master/package-overrides) section of the registry. Pull requests are encouraged.
 
 ### Testing Package Overrides
 
