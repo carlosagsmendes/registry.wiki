@@ -14,7 +14,7 @@ There are two classes of configuration:
 
 The loader configuration allows the [jspm Loader](https://github.com/jspm/jspm-loader) to understand how to treat the package. The static configuration sets how to download and prepare a package for use.
 
-_These properties can also be provided within a `"jspm"` package.json property, for packages that don't want to litter the base-level of the package.json, although this is discouraged._
+_These properties can also be provided within a `"jspm"` package.json property, for packages that don't want to litter the base-level of the package.json, or to override the base-level package.json properties._
 
 ### Package Overrides
 
