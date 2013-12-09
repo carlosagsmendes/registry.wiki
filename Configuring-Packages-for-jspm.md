@@ -75,7 +75,6 @@ The package is downloaded into jspm, including all files, with the following ste
 Only very simple build operations are run for production preparation as a convenience. These are:
 
 * **buildConfig.uglify**: Set to `true` to enable [UglifyJS](https://github.com/mishoo/UglifyJS2) minification of all js files in the package. If an object, provides the custom compressor options applied. Uglification provides source maps by default.
-* **buildConfig.traceur**: Set to `true` or provide a compilation options object to enable ES6 module syntax to be converted into ES5 with [Traceur](https://github.com/google/traceur-compiler). Includes source map support.
-* **buildConfig.transpile**: Set to `true` to transpile ES6 module syntax. Source maps are not currently supported.
+* **buildConfig.traceur**: Set to `true` or provide a compilation options object to enable ES6 module syntax to be converted into ES5 with [Traceur](https://github.com/google/traceur-compiler). Includes source map support, and compilation of modules into AMD.
 
 The build operations are individually applied to all ".js" files in the package. If the build operations fail for a specific file, that file is reverted and a full error log is provided at jspm-build.log at the root of the package for all failed operations. This applies both with on the CDN and when using the CLI.
