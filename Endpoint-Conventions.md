@@ -181,6 +181,6 @@ Global scripts that have dependencies on other globals have their [shim configur
 
 This way, all configuration for a module is pre-applied and it isn't necessary for the loader to have any further configuration to use a module. It should just work.
 
-Static optimizations and changes are applied to the module files to allow for this. See the guide on [Configuration Packages for jspm](https://github.com/jspm/registry/wiki/Configuring-Packages-for-jspm) for more information.
+Static optimizations and changes are applied to the module files to allow for this. See the guide on [Configuring Packages for jspm](https://github.com/jspm/registry/wiki/Configuring-Packages-for-jspm) for more information.
 
 These pre-determined static operations allow most packages to be converted to be jspm-ready, with relatively little package configuration.
