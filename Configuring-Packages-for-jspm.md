@@ -134,8 +134,6 @@ Map configuration can also reference external packages without the `./`.
 
 ### Build Configuration
 
-### Build Configuration
-
 Only very simple build operations are run for production preparation as a convenience.
 
 The build operations are individually applied to all ".js" files in the package. If the build operations fail for a specific file, that file is reverted and a full error log is provided at `jspm-build.log` at the root of the package for all failed operations when on the CDN.
