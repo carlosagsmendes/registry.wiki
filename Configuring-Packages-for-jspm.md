@@ -80,7 +80,7 @@ The `jspm` registry allows dependencies of the following forms:
 * `name: name@version`
 * `name: endpoint:name@version`
 
-Typically semver-compatible versions should be used of the form `^x.y.z`. The full description of allowed version formats are described in the [version section of the SystemJS endpoint guide]().
+Typically semver-compatible versions should be used of the form `^x.y.z`. The full description of allowed version formats are described in the version section on [https://jspm.io](https://jspm.io).
 
 ### Shim Configuration
 
