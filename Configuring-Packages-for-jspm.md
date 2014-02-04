@@ -8,7 +8,7 @@ These package.json configurations extend the existing package.json spec, shared 
 
 Most packages on npm will typically work without custom configuration, while most packages on GitHub will need configuration applied.
 
-If configuring an existing package without permissions to its package.json, [test the package overrides with the jspm CLI](#testing-package-overrides) before publishing the configuration to the [jspm package override service](#package-overrides) to enable jspm compatibility while the pull request to the original repo is pending.
+If configuring an existing package without permissions to its package.json, [test the package overrides with the jspm CLI](#https://github.com/jspm/registry/blob/master/README.md#testing-package-overrides) before publishing the configuration to the [jspm package override service](#https://github.com/jspm/registry/blob/master/README.md#packagejson-overrides) to enable jspm compatibility while the pull request to the original repo is pending.
 
 ### Package Files
 
@@ -153,27 +153,3 @@ Set to `true` to enable ES6 module syntax to be converted into ES5 and AMD with 
 If a package has already been built by the [jspm CLI](https://github.com/jspm/jspm-cli), the `buildConfig` options will be present, but we don't want to apply them again.
 
 Setting `directories.dist`, this folder will be used for the package, just like setting `directories.lib`, except that no package operations will be applied.
-
-### Package Overrides
-
-To make existing packages work with jspm, it isn't always possible to have access to the package.json file for modifications.
-
-jspm provides a [package.json override service](https://github.com/jspm/registry#2-packagejson-overrides-package_overrides) for this, which is supported by both the GitHub and npm endpoints, although a pull request is still be preferable
-
-Some examples of package.json overrides for common packages:
-* [Bootstrap](https://github.com/jspm/registry/blob/master/package-overrides/github/twbs/bootstrap%403.0.2.json)
-* [Backbone Marionette](https://github.com/jspm/registry/blob/master/package-overrides/github/marionettejs/backbone.marionette%401.2.2.json)
-
-Further examples of jspm package.json files for common packages can be found in the [package overrides](https://github.com/jspm/registry/tree/master/package-overrides) section of the registry. Pull requests are encouraged.
-
-### Testing Package Overrides
-
-Package overrides may take some testing to get exactly the right configuration. The [jspm CLI](https://github.com/jspm/jspm-cli) provides an option to specify the package override for testing in this way.
-
-Simply add the `-o` option to an install to set the package override:
-
-```
-jspm install github:twbs/bootstrap -o "{ main: 'js/bootstrap', shim: { 'js/bootstrap': ['jquery'] } }"
-```
-
-Once tested the exact override can then be included in the [jspm Registry](https://github.com/jspm/registry) with a pull request.
