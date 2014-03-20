@@ -8,7 +8,7 @@ These package.json configurations extend the existing package.json spec, shared 
 
 Most packages on npm will typically work without custom configuration, while most packages on GitHub will need configuration applied.
 
-If configuring an existing package without permissions to its package.json, [test the package overrides with the jspm CLI](#https://github.com/jspm/registry/blob/master/README.md#testing-package-overrides) before publishing the configuration to the [jspm package override service](#https://github.com/jspm/registry/blob/master/README.md#packagejson-overrides) to enable jspm compatibility while the pull request to the original repo is pending.
+If configuring an existing package without permissions to its package.json, [test the package overrides with the jspm CLI](https://github.com/jspm/registry/blob/master/README.md#testing-package-overrides) before publishing the configuration to the [jspm package override service](https://github.com/jspm/registry/blob/master/README.md#packagejson-overrides) to enable jspm compatibility while the pull request to the original repo is pending.
 
 ### Package Files
 
