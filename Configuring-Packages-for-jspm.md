@@ -173,6 +173,8 @@ The build operations are individually applied to all ".js" files in the package.
 
 Set to `true` to enable [UglifyJS](https://github.com/mishoo/UglifyJS2) minification of all js files in the package. Uglification provides source maps by default.
 
+Packages from npm are automatically minified, and don't need to specify this config.
+
 #### buildConfig.transpile
 
 Set to `true` to enable ES6 module syntax to be converted into ES5 and AMD with [Traceur](https://github.com/google/traceur-compiler). Includes full source map support.
