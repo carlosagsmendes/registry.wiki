@@ -6,9 +6,38 @@ When requesting a package, either downloaded with the CLI or through a CDN endpo
 
 These package.json configurations extend the existing package.json spec, shared with npm.
 
-Most packages on npm will typically work without custom configuration, while most packages on GitHub will need configuration applied.
+### Finding the Package Source
 
-If configuring an existing package without permissions to its package.json, [test the package overrides with the jspm CLI](https://github.com/jspm/registry/blob/master/README.md#testing-package-overrides) before publishing the configuration to the [jspm package override service](https://github.com/jspm/registry/blob/master/README.md#packagejson-overrides) to enable jspm compatibility while the pull request to the original repo is pending.
+For a given package, we need to work out where it is located. Currently the endpoints supported are GitHub and npm. It is important to ensure that the package source is well-maintained and ideally an official repository for the package. Otherwise the package will go out of date over time.
+
+#### npm
+
+Packages hosted on npm are best to use because they are normally small and already configured correctly to work minified and with their dependencies managed through jspm.
+
+When using npm, most of the steps here can be skipped, and one can get straight to just testing the repo.
+
+#### GitHub
+
+When using a package from GitHub one has to consider file size quite carefully.
+
+* Try cloning the repo and see how long it takes. This will be replicated every time someone downloads this package, so ensure this isn't too big.
+* For GitHub projects that use GitHub Releases, these release archives are used instead of cloning the git repo. So this is quicker. This method is used with Bootstrap for example.
+
+Having worked out the package name, it will be something like `github:some/repo` or `npm:repo`. Now we can start testing package configuration.
+
+### Testing Configuration
+
+The [jspm CLI](https://github.com/jspm/jspm-cli) provides an option to specify the package override for testing.
+
+Simply add the `-o` option to an install to set the package override:
+
+```
+jspm install github:twbs/bootstrap -o "{ main: 'js/bootstrap', shim: { 'js/bootstrap': ['jquery'] } }"
+```
+
+Once tested the exact override can then be included in the [registry with a pull request](https://github.com/jspm/registry#submitting-a-package-override).
+
+The options for these overrides are described in the rest of this documents.
 
 ### Package Files
 
