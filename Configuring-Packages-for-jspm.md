@@ -37,7 +37,7 @@ jspm install github:twbs/bootstrap -o "{ main: 'js/bootstrap', shim: { 'js/boots
 
 Once tested the exact override can then be included in the [registry with a pull request](https://github.com/jspm/registry#submitting-a-package-override).
 
-The options for these overrides are described in the rest of this documents.
+The options for these overrides are described in the rest of this document.
 
 ### Package Files
 
@@ -62,6 +62,8 @@ jspm will now only use this folder within the package. All file paths will now b
 #### files
 
 Just like npm, if there are only a few files (or folders) to include, they can be individually listed in a files array.
+
+This array also supports glob patterns.
 
 #### ignore
 
