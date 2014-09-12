@@ -41,9 +41,9 @@ The options for these overrides are described in the rest of this document.
 
 ### Prefixing Configuration
 
-When sharing the package.json with npm, it can be useful to separate the configuration entirely to avoid conflict.
+When creating a package.json file for a package, sometimes it can be necessary to separate the jspm-specific configuration from npm or other systems.
 
-The `jspm` package.json property allows us to set jspm-specific configurations without conflict:
+The `jspm` package.json property allows us to do this:
 
 ```json
 {
@@ -55,6 +55,8 @@ The `jspm` package.json property allows us to set jspm-specific configurations w
 ```
 
 When processed, the `jspm` property is treated as an override of the underlying package.json itself.
+
+You may wish to use the `jspm` property for all jspm configuration, or not use it at all - this is entirely your own preference.
 
 ### Package Files
 
