@@ -39,6 +39,23 @@ Once tested the exact override can then be included in the [registry with a pull
 
 The options for these overrides are described in the rest of this document.
 
+### Prefixing Configuration
+
+When sharing the package.json with npm, it can be useful to separate the configuration entirely to avoid conflict.
+
+The `jspm` package.json property allows us to set jspm-specific configurations without conflict:
+
+```json
+{
+  "name": "my-package",
+  "jspm": {
+    "main": "jspm-main"
+  }
+}
+```
+
+When processed, the `jspm` property is treated as an override of the underlying package.json itself.
+
 ### Package Files
 
 The first thing to consider is what package files jspm is using for the package. Most packages have different folders for testing and development, so it is important to indicate exactly where our module files are to be used.
@@ -69,7 +86,7 @@ This array also supports glob patterns.
 
 Also like npm, if there are certain specific files or folders to ignore, they can be listed in an array.
 
-Both `files` and `ignore` are applied after any `directories.lib` and are relative to this folder if provided.
+Both `files` and `ignore` are applied before using the `directories.lib` so should still include the `lib` path.
 
 ### Package Module Format
 
