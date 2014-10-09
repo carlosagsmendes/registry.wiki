@@ -32,8 +32,10 @@ The [jspm CLI](https://github.com/jspm/jspm-cli) provides an option to specify t
 Simply add the `-o` option to an install to set the package override:
 
 ```
-jspm install github:twbs/bootstrap -o "{ main: 'js/bootstrap', shim: { 'js/bootstrap': ['jquery'] } }"
+jspm install github:twbs/bootstrap -o "{ registry: 'jspm', main: 'js/bootstrap', shim: { 'js/bootstrap': ['jquery'] } }"
 ```
+
+*Note:* the registry property of the override is needed only in command-line overrides when dealing with non-npm packages, but not required when publishing overrides to the registry where it is detected automatically. 
 
 Once tested the exact override can then be included in the [registry with a pull request](https://github.com/jspm/registry#submitting-a-package-override).
 
