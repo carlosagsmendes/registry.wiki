@@ -80,6 +80,47 @@ For example, if we had the main libraries in a folder called `src`, we would wri
 
 jspm will now only use this folder within the package. All file paths will now be relative to this lib folder.
 
+Here's another example. Suppose you have the following override, notice the repetitive `dist/famous-angular`:
+
+```javascript
+{
+    "registry": "jspm",
+    "main": "dist/famous-angular",
+    "dependencies": {
+        "famous": "^0.3.0",
+        "angular": "^1.2.0",
+        "css": "*"
+    },
+    "shim": {
+        "dist/famous-angular": {
+            deps: ["./famous-angular.css!"]
+        }
+    }
+}
+```
+
+You can change that to the following to avoid repeating the `dist/` directory in `main:` and `shim:`:
+
+```javascript
+{
+    "registry": "jspm",
+    "directories" : {
+        "lib": "dist"
+    },
+    "main": "famous-angular",
+    "dependencies": {
+        "famous": "^0.3.0",
+        "angular": "^1.2.0",
+        "css": "*"
+    },
+    "shim": {
+        "famous-angular": {
+            deps: ["./famous-angular.css!"]
+        }
+    }
+}
+```
+
 #### files
 
 Just like npm, if there are only a few files (or folders) to include, they can be individually listed in a files array.
