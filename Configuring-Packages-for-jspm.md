@@ -68,12 +68,12 @@ The first thing to consider is what package files jspm is using for the package.
 
 If the main module files for use are all in a folder within the package, we can set this folder with the `directories.lib` option.
 
-For example, if we had the main libraries in a folder called `lib`, we would write:
+For example, if we had the main libraries in a folder called `src`, we would write:
 
 ```javascript
 {
   "directories": {
-    "lib": "lib"
+    "lib": "src"
   }
 }
 ```
