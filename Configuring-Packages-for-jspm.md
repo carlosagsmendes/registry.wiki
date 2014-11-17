@@ -195,7 +195,7 @@ To shim a file `some/global.js` within the package, we can write:
 
 Both `deps` and `exports` are optional.
 
-`exports` is [detected automatically by the SystemJS loader](https://github.com/systemjs/systemjs#automatic-global-detection) as any globals written by the script. In most cases this detection will work out correctly.
+`exports` is [detected automatically by the SystemJS loader](https://github.com/systemjs/systemjs#global-module-format-support) as any globals written by the script. In most cases this detection will work out correctly.
 
 The shortcut form of `"some/global": ["jquery"]` is also supported if there is no `exports`.
 
