@@ -12,16 +12,18 @@ For a given package, we need to work out where it is located. Currently the endp
 
 #### npm
 
-Packages hosted on npm are best to use because they are normally small and already configured correctly to work minified and with their dependencies managed through jspm.
+Packages hosted on npm are best to use because they are normally small and already configured correctly to work with their dependencies managed through jspm.
 
 When using npm, most of the steps here can be skipped, and one can get straight to just testing the repo.
+
+> If loading a module from npm that is not CommonJS style you will need to [add a `format` override to the package](#package-module-format) as all modules are by default treated as CommonJS on npm.
 
 #### GitHub
 
 When using a package from GitHub one has to consider file size quite carefully.
 
-* Try cloning the repo and see how long it takes. This will be replicated every time someone downloads this package, so ensure this isn't too big.
-* For GitHub projects that use GitHub Releases, these release archives are used instead of cloning the git repo. So this is quicker. This method is used with Bootstrap for example.
+* Try downloading the release tarball and see how long it takes. This will be replicated every time someone downloads this package, so ensure this isn't too big.
+* For GitHub projects that use custom GitHub release assets, the asset zip file or tarball will be used instead of cloning the git repo, which allows a much quicker download when installing Bootstrap for example.
 
 Having worked out the package name, it will be something like `github:some/repo` or `npm:repo`. Now we can start testing package configuration.
 
@@ -35,7 +37,7 @@ Simply add the `-o` option to an install to set the package override:
 jspm install github:twbs/bootstrap -o "{ registry: 'jspm', main: 'js/bootstrap', shim: { 'js/bootstrap': ['jquery'] } }"
 ```
 
-*Note:* the registry property of the override is needed only in command-line overrides when dealing with non-npm packages, but not required when publishing overrides to the registry where it is detected automatically. 
+> The registry property is always needed for jspm to understand dependencies. npm packages use `registry: "npm"` by default.
 
 Once tested the exact override can then be included in the [registry with a pull request](https://github.com/jspm/registry#submitting-a-package-override).
 
@@ -141,17 +143,13 @@ While jspm will detect the module format automatically and accurately in the maj
 
 Options are `es6`, `amd`, `cjs` and `global`.
 
+> When loading modules from `npm`, the module format is treated as `cjs` by default and no automatic detection is run. To load modules of another format you will need to override this property manually.
+
 ### Main Entry Point
 
 #### main
 
 This is the module name of the main entry point of the package. It isn't necessary to include the `.js` extension, or start the name with relative syntax (`./`), although this will still work.
-
-#### browser
-
-If this package has different entry points for the browser and the server, the `browser` property can specify the main entry point for jspm to use instead.
-
-_This property can also be provided as an object, which is treated equivalently to [map configuration](#map-configuration), for Browserify support of this same property._
 
 ### Package Dependencies
 
@@ -164,8 +162,6 @@ When loading packages from npm, jspm will set the default registry to `npm`, and
 When loading packages from other endpoints, the registry must be set explicitly to `jspm` to enable the dependencies and allow for jspm registry support.
 
 #### dependencies
-
-When the registry is set to `npm`, the dependencies object is treated as described by the npm specification (https://npmjs.org/doc/json.html#dependencies). As the dependencies are mapped into a jspm-compatible form, support for complex version ranges and file-based URLs is not included. Most dependency forms are supported though.
 
 The `jspm` registry allows dependencies of the following forms:
 
@@ -224,25 +220,3 @@ In order to use the local version, we can write:
 ```
 
 Map configuration can also reference external packages without the `./`.
-
-### Build Configuration
-
-Only very simple build operations are run for production preparation as a convenience.
-
-The build operations are individually applied to all ".js" files in the package. If the build operations fail for a specific file, that file is reverted and a full error log is provided at `jspm-build.log` at the root of the package for all failed operations when on the CDN.
-
-#### buildConfig.minify
-
-Set to `true` to enable [UglifyJS](https://github.com/mishoo/UglifyJS2) minification of all js files in the package. Uglification provides source maps by default.
-
-Packages from npm are automatically minified, and don't need to specify this config.
-
-#### buildConfig.transpile
-
-Set to `true` to enable ES6 module syntax to be converted into ES5 and AMD with [Traceur](https://github.com/google/traceur-compiler). Includes full source map support.
-
-#### directories.dist
-
-If a package has already been built by the [jspm CLI](https://github.com/jspm/jspm-cli), the `buildConfig` options will be present, but we don't want to apply them again.
-
-Setting `directories.dist`, this folder will be used for the package, just like setting `directories.lib`, except that no package operations will be applied.
