@@ -177,7 +177,7 @@ Existing browser scripts written as globals need shim configuration to work prop
 
 #### shim
 
-To shim a file `some/global.js` within the package, we can write:
+Shims allow you to specify dependencies for specific files in a project. To shim a file `some/global.js` within the package, we can write:
 
 ```json
 {
@@ -194,6 +194,30 @@ Both `deps` and `exports` are optional.
 `exports` is [detected automatically by the SystemJS loader](https://github.com/systemjs/systemjs#global-module-format-support) as any globals written by the script. In most cases this detection will work out correctly.
 
 The shortcut form of `"some/global": ["jquery"]` is also supported if there is no `exports`.
+
+Shims aren't limited to globals. As in the above [directories.lib](#directorieslib) examples, the shim can be used to map local dependencies of any file in the project.
+
+```js
+{
+    "registry": "jspm",
+    "directories" : {
+        "lib": "dist"
+    },
+    "main": "famous-angular",
+    "dependencies": {
+        "famous": "^0.3.0",
+        "angular": "^1.2.0",
+        "css": "*"
+    },
+    "shim": {
+        "famous-angular": {
+            deps: ["./famous-angular.css!"]
+        }
+    }
+}
+```
+
+Now `famous-angular.css` will get loaded first (with the [systemjs css plugin](https://github.com/systemjs/plugin-css)) any time `dist/famous-angular.js` gets loaded.
 
 ### Map Configuration
 
