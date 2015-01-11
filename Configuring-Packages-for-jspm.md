@@ -173,11 +173,11 @@ Typically semver-compatible versions should be used of the form `^x.y.z`. The fu
 
 ### Shim Configuration
 
-Existing browser scripts written as globals need shim configuration to work properly in a modular environment. This configuration is identical to the way it is defined in other loaders such as RequireJS.
+Shims allow you to specify dependencies for specific files in a project. This configuration is identical to the way it is [defined in other loaders such as RequireJS](http://requirejs.org/docs/api.html#config-shim).
 
 #### shim
 
-Shims allow you to specify dependencies for specific files in a project. To shim a file `some/global.js` within the package, we can write:
+Packages written as globals need a shim configuration to work properly in a modular environment. To shim a file `some/global.js` within the package, we can write:
 
 ```json
 {
@@ -195,7 +195,7 @@ Both `deps` and `exports` are optional.
 
 The shortcut form of `"some/global": ["jquery"]` is also supported if there is no `exports`.
 
-Shims aren't limited to globals. As in the above [directories.lib](#directorieslib) examples, a shim can be used to define the dependencies of any file in a project.
+Shims aren't limited to globals. As in the above [directories.lib](#directorieslib) examples, a shim can be used to define the dependencies of any file in a project. In the following example, the shim configuration will cause `dist/famous-angular.css` to get loaded first (by the [systemjs css plugin](https://github.com/systemjs/plugin-css)) any time `dist/famous-angular.js` gets loaded.
 
 ```js
 {
@@ -216,8 +216,6 @@ Shims aren't limited to globals. As in the above [directories.lib](#directoriesl
     }
 }
 ```
-
-Now `dist/famous-angular.css` will get loaded first (by the [systemjs css plugin](https://github.com/systemjs/plugin-css)) any time `dist/famous-angular.js` gets loaded.
 
 ### Map Configuration
 
