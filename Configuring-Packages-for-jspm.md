@@ -195,7 +195,7 @@ Both `deps` and `exports` are optional.
 
 The shortcut form of `"some/global": ["jquery"]` is also supported if there is no `exports`.
 
-Shims aren't limited to globals. As in the above [directories.lib](#directorieslib) examples, a shim can be used to define the dependencies of any file in a project. In the following example, the shim configuration will cause `dist/famous-angular.css` to get loaded first (by the [systemjs css plugin](https://github.com/systemjs/plugin-css)) any time `dist/famous-angular.js` gets loaded.
+Shims aren't limited to globals. As in the above [directories.lib](#directorieslib) examples, a shim can be used to define the dependencies of any file in a project:
 
 ```js
 {
@@ -216,6 +216,8 @@ Shims aren't limited to globals. As in the above [directories.lib](#directoriesl
     }
 }
 ```
+
+That shim configuration will cause `dist/famous-angular.css` to get loaded first (by the [systemjs css plugin](https://github.com/systemjs/plugin-css)) any time `dist/famous-angular.js` gets loaded.
 
 ### Map Configuration
 
