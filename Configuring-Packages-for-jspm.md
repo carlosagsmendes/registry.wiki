@@ -217,7 +217,7 @@ Shims aren't limited to globals. As in the above [directories.lib](#directoriesl
 }
 ```
 
-Now `famous-angular.css` will get loaded first (with the [systemjs css plugin](https://github.com/systemjs/plugin-css)) any time `dist/famous-angular.js` gets loaded.
+Now `famous-angular.css` will get loaded first (by the [systemjs css plugin](https://github.com/systemjs/plugin-css)) any time `dist/famous-angular.js` gets loaded.
 
 ### Map Configuration
 
