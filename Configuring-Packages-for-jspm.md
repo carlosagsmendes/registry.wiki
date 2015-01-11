@@ -195,7 +195,7 @@ Both `deps` and `exports` are optional.
 
 The shortcut form of `"some/global": ["jquery"]` is also supported if there is no `exports`.
 
-Shims aren't limited to globals. As in the above [directories.lib](#directorieslib) examples, the shim can be used to map local dependencies of any file in the project.
+Shims aren't limited to globals. As in the above [directories.lib](#directorieslib) examples, a shim can be used to define the dependencies of any file in a project.
 
 ```js
 {
