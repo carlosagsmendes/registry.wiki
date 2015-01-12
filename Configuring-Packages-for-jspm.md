@@ -239,6 +239,33 @@ When loading packages from npm, jspm will set the default registry to `npm`, and
 
 When loading packages from other endpoints, the registry must be set explicitly to `jspm` to enable the dependencies and allow for jspm registry support.
 
+A good idea is to just always have the `registry` property set, then there's no cause for confusion. For example,
+
+```js
+{
+  "jspm": {
+    "registry": "jspm",
+    "dependencies": {
+      "famous": "github:trusktr/famous@jspm",
+      "infamous": "github:infamous/infamous@master"
+    }
+  }
+```
+
+or
+
+
+```js
+{
+  "jspm": {
+    "registry": "npm",
+    "dependencies": {
+      "famous": "^0.3.4",
+      "infamous": "^0.0.20"
+    }
+  }
+```
+
 #### dependencies
 
 The `jspm` registry allows dependencies of the following forms:
