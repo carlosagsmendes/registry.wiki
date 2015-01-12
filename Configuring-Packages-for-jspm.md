@@ -4,7 +4,7 @@ This guide covers how to configure packages for jspm compatibility, describing t
 
 When requesting a package, either downloaded with the CLI or through a CDN endpoint, jspm uses certain optional package.json configuration properties to be able to understand the package.
 
-> **Note:** These package.json configurations extend the existing package.json spec, shared with npm. You can write these properties at the base of your package.json, or if you don't want to change existing properties that you'd like to use specifically for `npm`, you can write your jspm-specific configuration inside the `jspm` property of package.json, and jspm will prefer the settings found there over the stuff at the root level.
+> **Note:** These package.json configurations extend the existing package.json spec, shared with npm. You can write these properties at the base of your package.json, or if you don't want to change existing properties that you'd like to use specifically for `npm`, you can write your jspm-specific configuration inside the `jspm` property of package.json, and jspm will use these options over the root level configuration options.
 
 ### Finding the Package Source
 
@@ -34,10 +34,8 @@ The [jspm CLI](https://github.com/jspm/jspm-cli) provides an option to specify t
 Simply add the `-o` option to an install to set the package override:
 
 ```
-jspm install github:twbs/bootstrap -o "{ registry: 'jspm', main: 'js/bootstrap', shim: { 'js/bootstrap': ['jquery'] } }"
+jspm install github:twbs/bootstrap -o "{ main: 'js/bootstrap', shim: { 'js/bootstrap': ['jquery'] } }"
 ```
-
-> The registry property is always needed for jspm to understand dependencies. npm packages use `registry: "npm"` by default.
 
 Once tested the exact override can then be included in the [registry with a pull request](https://github.com/jspm/registry#submitting-a-package-override).
 
@@ -80,48 +78,7 @@ For example, if we had the main libraries in a folder called `src`, we would wri
 }
 ```
 
-jspm will now only use this folder within the package. All file paths will now be relative to this lib folder.
-
-Here's another example. Suppose you have the following override, notice the repetitive `dist/famous-angular`:
-
-```javascript
-{
-    "registry": "jspm",
-    "main": "dist/famous-angular",
-    "dependencies": {
-        "famous": "^0.3.0",
-        "angular": "^1.2.0",
-        "css": "*"
-    },
-    "shim": {
-        "dist/famous-angular": {
-            deps: ["./famous-angular.css!"]
-        }
-    }
-}
-```
-
-You can change that to the following to avoid repeating the `dist/` directory in `main:` and `shim:`:
-
-```javascript
-{
-    "registry": "jspm",
-    "directories" : {
-        "lib": "dist"
-    },
-    "main": "famous-angular",
-    "dependencies": {
-        "famous": "^0.3.0",
-        "angular": "^1.2.0",
-        "css": "*"
-    },
-    "shim": {
-        "famous-angular": {
-            deps: ["./famous-angular.css!"]
-        }
-    }
-}
-```
+jspm will now only use this folder as the whole package. All file paths will now be relative to this lib folder, including for use in the other package configuration options such as `main`, `shim` and `map`.
 
 #### files
 
@@ -161,38 +118,9 @@ When loading packages from npm, jspm will set the default registry to `npm`, and
 
 When loading packages from other endpoints, the registry must be set explicitly to `jspm` to enable the dependencies and allow for jspm registry support.
 
-> **Note:** To avoid headaches, just always set the registry property unless you know what you're doing. :)
-
-For example,
-
-```js
-{
-  "jspm": {
-    "registry": "jspm",
-    "dependencies": {
-      "famous": "github:trusktr/famous@jspm",
-      "infamous": "github:infamous/infamous@master"
-    }
-  }
-```
-
-or
-
-
-```js
-{
-  "jspm": {
-    "registry": "npm",
-    "dependencies": {
-      "famous": "^0.3.4",
-      "infamous": "^0.0.20"
-    }
-  }
-```
-
 #### dependencies
 
-The `jspm` registry allows dependencies of the following forms as would be found inside package.json:
+The `jspm` registry allows dependencies of the following forms within the package.json:
 
 1. `"name": "version"`
 2. `"name": "name@version"`
@@ -204,7 +132,7 @@ In #2, the `"name"` property can be anything you want, creating an alias to a pa
 
 In #3, you can also set the left-hand `name` to whatever you want to make an alias, but now jspm will try to find the package at the endpoint you've specified without looking in the jspm registry.
 
-Typically semver-compatible versions should be used of the form `^x.y.z`. The full description of allowed version formats are described in the version section on [https://jspm.io](https://jspm.io).
+Typically semver-compatible versions should be used of the form `^x.y.z`. Tilde ranges, `~x.y.z` are also supported. Ranges without a patch or minor are also supported - `x`, `x.y`, `~x.y`, `^x.y`.
 
 ### Shim Configuration
 
@@ -226,33 +154,11 @@ Packages written as globals need a shim configuration to work properly in a modu
 
 Both `deps` and `exports` are optional.
 
-`exports` is [detected automatically by the SystemJS loader](https://github.com/systemjs/systemjs#global-module-format-support) as any globals written by the script. In most cases this detection will work out correctly.
+`exports` is [detected automatically by the SystemJS loader](https://github.com/systemjs/systemjs/wiki/Module-Format-Support#globals-global) as any globals written by the script. In most cases this detection will work out correctly.
 
-The shortcut form of `"some/global": ["jquery"]` is also supported if there is no `exports`.
+The shortcut form of `"some/global": ["jquery"]` is also supported if there are no `exports`.
 
-Shims aren't limited to globals. As in the above [directories.lib](#directorieslib) examples, a shim can be used to define the dependencies of any file in a project:
-
-```js
-{
-    "registry": "jspm",
-    "directories" : {
-        "lib": "dist"
-    },
-    "main": "famous-angular",
-    "dependencies": {
-        "famous": "^0.3.0",
-        "angular": "^1.2.0",
-        "css": "*"
-    },
-    "shim": {
-        "famous-angular": {
-            deps: ["./famous-angular.css!"]
-        }
-    }
-}
-```
-
-That shim configuration will cause `dist/famous-angular.css` to get loaded first (by the [systemjs css plugin](https://github.com/systemjs/plugin-css)) any time `dist/famous-angular.js` gets loaded.
+Shims aren't limited to globals and can be used to define the dependencies for any file in a project.
 
 ### Map Configuration
 
