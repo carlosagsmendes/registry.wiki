@@ -4,7 +4,7 @@ This guide covers how to configure packages for jspm compatibility, describing t
 
 When requesting a package, either downloaded with the CLI or through a CDN endpoint, jspm uses certain optional package.json configuration properties to be able to understand the package.
 
-**Note:** These package.json configurations extend the existing package.json spec, shared with npm. You can write these properties at the base of your package.json, or if you don't want to change existing properties that you'd like to use specifically for `npm`, you can write your jspm-specific configuration inside the `jspm` property of package.json, and jspm will prefer the settings found there over the stuff at the root level.
+> **Note:** These package.json configurations extend the existing package.json spec, shared with npm. You can write these properties at the base of your package.json, or if you don't want to change existing properties that you'd like to use specifically for `npm`, you can write your jspm-specific configuration inside the `jspm` property of package.json, and jspm will prefer the settings found there over the stuff at the root level.
 
 ### Finding the Package Source
 
