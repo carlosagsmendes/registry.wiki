@@ -268,11 +268,13 @@ or
 
 #### dependencies
 
-The `jspm` registry allows dependencies of the following forms:
+The `jspm` registry allows dependencies of the following forms as would be found inside package.json:
 
-* `name: version`
-* `name: name@version`
-* `name: endpoint:name@version`
+1. `"name": "version"`
+2. `"name": "name@version"`
+3. `"name": "endpoint:name@version"`
+
+In **#1**, the `"name"` key means jspm will look for a package called `name` in the jspm registry to determine what endpoint to get the package from and what overrides to apply. In **#2**, the `"name"` property can be anything you want, creating an alias to a package, and jspm will look for the non-aliased package name (the right-hand name) in the jspm registry. For example, `"dollar": "jquery@2.1.3"` would let you do `var $ = require('dollar')` in your code to load jquery. In **#3**, you can also set the left-hand `name` to whatever you want, but this time jspm will try to find the package at the endpoint you've specified without looking in the jspm registry.
 
 Typically semver-compatible versions should be used of the form `^x.y.z`. The full description of allowed version formats are described in the version section on [https://jspm.io](https://jspm.io).
 
