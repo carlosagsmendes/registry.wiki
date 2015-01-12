@@ -123,6 +123,22 @@ You can change that to the following to avoid repeating the `dist/` directory in
 }
 ```
 
+#### directories.baseURL
+
+Set `directories.baseURL` to be the folder that will be served, relative to package.json. For example, if at the root of your project is package.json along with a `public` folder, and jspm is being run at the root of the project, then set `directories.baseURL` to `public` so that jspm will install packages to `public/jspm_packages` and write config.js to `public/config.js`.
+
+```js
+{
+  "jspm": {
+    "directories": {
+      "baseURL": "public"
+    }
+  }
+}
+```
+
+Then you can, for example, `npm install -g live-server; live-server public` to serve everything from the `public` folder.
+
 #### files
 
 Just like npm, if there are only a few files (or folders) to include, they can be individually listed in a files array.
