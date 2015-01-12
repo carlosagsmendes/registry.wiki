@@ -4,7 +4,7 @@ This guide covers how to configure new and existing packages for installation th
 
 jspm uses certain optional package.json configuration properties to be able to understand the package, which it reads during the installation. These properties are documented below.
 
-> **Note:** These package.json configurations extend the existing package.json spec, shared with npm. You can write these properties at the base of your package.json, or if you don't want to change existing properties that you'd like to use specifically for `npm`, you can write your jspm-specific configuration inside the `jspm` property of package.json, and jspm will use these options over the root level configuration options.
+> These package.json configurations extend the existing package.json spec, shared with npm.
 
 ### Finding the Package Source
 
@@ -43,9 +43,9 @@ The options for these overrides are described in the rest of this document.
 
 ### Prefixing Configuration
 
-When creating a package.json file for a package, sometimes it can be necessary to separate the jspm-specific configuration from npm or other systems.
+You can write all package properties at the base of the package.json, or if you don't want to change existing properties that you'd like to use specifically for `npm`, you can write your jspm-specific configuration inside the `jspm` property of package.json, and jspm will use these options over the root level configuration options.
 
-The `jspm` package.json property allows us to do this:
+For example:
 
 ```json
 {
