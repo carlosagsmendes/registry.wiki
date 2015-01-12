@@ -278,7 +278,7 @@ In #1, the `"name"` key means jspm will look for a package called `name` in the 
 
 In #2, the `"name"` property can be anything you want, creating an alias to a package, and jspm will look for the non-aliased package name (the right-hand name) in the jspm registry. For example, `"dollar": "jquery@2.1.3"` would let you do `var $ = require('dollar')` in your code to load jquery.
 
-In #3, you can also set the left-hand `name` to whatever you want, but this time jspm will try to find the package at the endpoint you've specified without looking in the jspm registry.
+In #3, you can also set the left-hand `name` to whatever you want to make an alias, but now jspm will try to find the package at the endpoint you've specified without looking in the jspm registry.
 
 Typically semver-compatible versions should be used of the form `^x.y.z`. The full description of allowed version formats are described in the version section on [https://jspm.io](https://jspm.io).
 
