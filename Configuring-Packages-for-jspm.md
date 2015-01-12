@@ -125,7 +125,7 @@ You can change that to the following to avoid repeating the `dist/` directory in
 
 #### directories.baseURL
 
-Set `directories.baseURL` to be the folder that will be served, relative to package.json. For example, if at the root of your project is package.json along with a `public` folder, and jspm is being run at the root of the project, then set `directories.baseURL` to `public` so that jspm will install packages to `public/jspm_packages` and write config.js to `public/config.js`.
+Set `directories.baseURL` to be the folder that will be served, relative to package.json. The default is jspm's working directory, where package.json is located. For example, if at the root of your project is package.json along with a `public` folder, and jspm is being run at the root of the project, then set `directories.baseURL` to `public` so that jspm will install packages to `public/jspm_packages` and write config.js to `public/config.js`.
 
 ```js
 {
@@ -167,6 +167,35 @@ Set `directories.packages` to the path where you want jspm to install packages, 
         <script src='config.js'></script><!-- relative to public/ -->
         <script type="module">
             System.import('app'); // relative to public/
+        </script>
+    </body>
+</html>
+```
+
+#### configFile
+
+Use `configFile` to set the file that jspm will save the systemjs loader config file to, relative to jspm's working directory where package.json is located. The default is `config.js`. For example,
+
+```js
+{
+  "jspm": {
+    "configFile": "configs/jspm.js"
+  }
+}
+```
+
+```html
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Project with Infamous</title>
+        <meta charset="utf-8" />
+    </head>
+    <body>
+        <script src='/system.src.js'></script><!-- required -->
+        <script src='configs/jspm.js'></script><!-- required -->
+        <script type="module">
+            System.import('app');
         </script>
     </body>
 </html>
