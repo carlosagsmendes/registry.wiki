@@ -144,7 +144,7 @@ Then you can, for example, `npm install -g live-server; live-server public` to s
 Set `directories.packages` to the path where you want jspm to install packages, relative to jspm's working directory and package.json. The default is `./jspm_packages`. For example, continuing the above `directories.baseURL` example:
 
 ```js
-// package.json
+// package.json 
 {
   "jspm": {
     "directories": {
