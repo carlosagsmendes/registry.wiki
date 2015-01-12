@@ -239,7 +239,9 @@ When loading packages from npm, jspm will set the default registry to `npm`, and
 
 When loading packages from other endpoints, the registry must be set explicitly to `jspm` to enable the dependencies and allow for jspm registry support.
 
-A good idea is to just always have the `registry` property set, then there's no cause for confusion. For example,
+> **Note:** To avoid headaches, always set the registry property unless you know what you're doing. :)
+
+For example,
 
 ```js
 {
