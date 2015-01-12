@@ -139,6 +139,39 @@ Set `directories.baseURL` to be the folder that will be served, relative to pack
 
 Then you can, for example, `npm install -g live-server; live-server public` to serve everything from the `public` folder.
 
+#### directories.packages
+
+Set `directories.packages` to the path where you want jspm to install packages, relative to jspm's working directory and package.json. The default is `./jspm_packages`. For example, continuing the above `directories.baseURL` example:
+
+```js
+// package.json
+{
+  "jspm": {
+    "directories": {
+      "baseURL": "public"
+      "packages": "public/pkgs"
+    }
+  }
+}
+```
+
+```html
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Project with Infamous</title>
+        <meta charset="utf-8" />
+    </head>
+    <body>
+        <script src='/pkgs/system.src.js'></script><!-- relative to public/ -->
+        <script src='config.js'></script><!-- relative to public/ -->
+        <script type="module">
+            System.import('app'); // relative to public/
+        </script>
+    </body>
+</html>
+```
+
 #### files
 
 Just like npm, if there are only a few files (or folders) to include, they can be individually listed in a files array.
