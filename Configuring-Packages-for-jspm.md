@@ -185,3 +185,15 @@ In order to use the local version, we can write:
 ```
 
 Map configuration can also reference external packages without the `./`.
+
+For example, to reference a package by its own name in submodules we can use:
+
+```json
+{
+  "map": {
+    "thispackage": "."
+  }
+}
+```
+
+And then have internal requires to `import 'thispackage/dep'` resolve correctly.
