@@ -194,6 +194,6 @@ It can also be useful to reference a package by its own name within submodules:
 }
 ```
 
-We can then have internal requires to `import 'thispackage/dep'` resolve correctly.
+We can then have internal requires to `import 'thispackage/module'` resolve correctly.
 
 Map configuration can also reference dependency submodules.
