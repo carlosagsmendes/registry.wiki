@@ -184,9 +184,7 @@ In order to use the local version, we can write:
 }
 ```
 
-Map configuration can also reference external packages without the `./`.
-
-For example, to reference a package by its own name in submodules we can use:
+It can also be useful to reference a package by its own name within submodules:
 
 ```json
 {
@@ -196,4 +194,6 @@ For example, to reference a package by its own name in submodules we can use:
 }
 ```
 
-And then have internal requires to `import 'thispackage/dep'` resolve correctly.
+We can then have internal requires to `import 'thispackage/dep'` resolve correctly.
+
+Map configuration can also reference dependency submodules.
