@@ -112,25 +112,26 @@ This is the module name of the main entry point of the package. It isn't necessa
 
 #### registry
 
-jspm only understands dependencies in the context of a registry. Without a registry set, jspm will ignore the dependencies.
+jspm understands dependencies in the context of a registry.
 
 When loading packages from npm, jspm will set the default registry to `npm`, and treat the dependencies accordingly.
 
-When loading packages from other endpoints, the registry must be set explicitly to `jspm` to enable the dependencies and allow for jspm registry support.
+When loading packages from GitHub, the dependencies property is ignored without a registry property being present, as jspm has no way of knowing what the dependencies mean for existing GitHub repos.
+
+Setting the registry property also determines how jspm interprets the package. For example, GitHub package with `registry: "npm"` will, along with getting its dependencies from npm, be interpreted as CommonJS and support features like directory and JSON requires.
 
 #### dependencies
 
-The `jspm` registry allows dependencies of the following forms within the package.json:
+The dependencies in the package.json take the following form:
 
-1. `"name": "version"`
-2. `"name": "name@version"`
-3. `"name": "endpoint:name@version"`
+```
+  "dep": "registry:package@version"
+  "dep": "package@version"
+```
 
-In #1, the `"name"` key means jspm will look for a package called `name` in the jspm registry to determine what endpoint to get the package from and what overrides to apply.
+The second shorter form will use the value of the registry set by the `registry` property in the package.json.
 
-In #2, the `"name"` property can be anything you want, creating an alias to a package, and jspm will look for the non-aliased package name (the right-hand name) in the jspm registry. For example, `"dollar": "jquery@2.1.3"` would let you do `var $ = require('dollar')` in your code to load jquery.
-
-In #3, you can also set the left-hand `name` to whatever you want to make an alias, but now jspm will try to find the package at the endpoint you've specified without looking in the jspm registry.
+The name of the dependency in the package can be any custom alias, that is then only locally scoped to that specific package.
 
 Typically semver-compatible versions should be used of the form `^x.y.z`. Tilde ranges, `~x.y.z` are also supported. Ranges without a patch or minor are also supported - `x`, `x.y`, `~x.y`, `^x.y`.
 
